@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-crimson: #EE0F29;
+  --color-crimson-bright: #F51428;
+  --color-crimson-deep: #8A0010;
+  --color-crimson-dark: #1E0206;
+  --color-ink: #080808;
+  --color-surface-dark: #111214;
+  --color-surface-elevated: #17181B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #080808;
+    color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Signature outlined hero typography matching reference */
+.hero-outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.92);
+  paint-order: stroke fill;
+}
+
+@media (min-width: 768px) {
+  .hero-outline-text {
+    -webkit-text-stroke: 1.8px rgba(255, 255, 255, 0.92);
+  }
+}
+
+/* Subtle graph-paper background for white editorial sections */
+.bg-graph-paper {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(10, 10, 10, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Deep crimson editorial vignette hero gradient */
+.bg-hero-crimson {
+  background:
+    radial-gradient(ellipse 68% 85% at 76% 42%, #e6001a 0%, #b50016 38%, #54020b 72%, #190104 100%),
+    linear-gradient(120deg, #1b0104 0%, #4d010a 35%, #b80016 70%, #e10019 100%);
+}
+
+/* Custom subtle crimson scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #ee0f29;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff2740;
+}
+
+/* Print stylesheet for Resume preview modal */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible;
+  }
+  #printable-resume {
+    position: fixed;
+    inset: 0;
+    background: #ffffff !important;
+    color: #0a0a0a !important;
+    padding: 32px !important;
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
